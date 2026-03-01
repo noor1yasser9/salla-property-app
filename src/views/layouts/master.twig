@@ -82,17 +82,23 @@
     <link rel="stylesheet" href="{{ theme.font.path|cdn }}"/>
     <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
     
+    {# tracking services, custom css feature. #}
+    {% hook 'head:end' %}
+    {# ── Property App: override colors AFTER Salla hook so they always win ── #}
     <style>
         :root {
             --font-main: '{{theme.font.name}}';
-            --color-primary: #111111;
-            --color-primary-dark: #000000;
-            --color-primary-light: #333333;
-            --color-primary-reverse: #ffffff;
+            --color-primary: #111111 !important;
+            --color-primary-dark: #000000 !important;
+            --color-primary-light: #333333 !important;
+            --color-primary-reverse: #ffffff !important;
+        }
+        /* Force black on all Salla buttons & accents */
+        .s-button, .btn-primary, [class*="bg-primary"] {
+            background-color: #111111 !important;
+            border-color: #111111 !important;
         }
     </style>
-    {# tracking services, custom css feature. #}
-    {% hook 'head:end' %}
 </head>
 <body id="app" class="theme-raed overflow-x-hidden {% hook 'body:classes' %}
   {{ theme.settings.get('footer_is_dark') ? ' footer-is-dark' : ' footer-is-light' }}

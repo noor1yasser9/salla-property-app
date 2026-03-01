@@ -13,16 +13,15 @@
   {% include "components/home/hero.twig" %}
 
   {# ── Products Section ── #}
-  <section class="py-12 lg:py-16">
+  <section class="py-12 lg:py-16 bg-gray-50">
     <div class="container">
 
       <div class="text-center mb-10">
-        <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">{{ trans('pages.product.our_products') }}</h2>
-        <div class="w-14 h-1 mx-auto rounded-full" style="background:var(--color-primary)"></div>
+        <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-3">أحدث المنتجات</h2>
+        <div class="w-16 h-1 mx-auto rounded-full" style="background:var(--color-primary)"></div>
       </div>
 
       <salla-products-list
-        display="list"
         source="latest"
         columns="4"
         limit="12">
