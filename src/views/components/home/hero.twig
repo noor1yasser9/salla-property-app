@@ -1,0 +1,27 @@
+<section class="property-hero">
+  <div class="property-hero__image-wrapper">
+    <img
+      class="property-hero__image"
+      src="{{ component.image ?? 'https://cdn.salla.sa/form-builder/D7bG3pgSit43TheOejBOZV7LIfG1y1Cj0hWLmgIh.jpg' }}"
+      alt="{{ store.name }}"
+      loading="eager"
+      fetchpriority="high"
+    >
+    <div class="property-hero__overlay"></div>
+  </div>
+
+  <div class="property-hero__content container">
+    <div class="property-hero__text">
+      <h1 class="property-hero__title">
+        {{ component.title ?? store.name }}
+      </h1>
+      <p class="property-hero__desc">
+        {{ component.description ?? store.description ?? 'اكتشف أفضل المنتجات بأسعار لا تقاوم. جودة عالية وتوصيل سريع لباب منزلك.' }}
+      </p>
+      <a href="{{ store.url }}/products" class="property-hero__cta">
+        تسوق الآن
+      </a>
+    </div>
+  </div>
+</section>
+
